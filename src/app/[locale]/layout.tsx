@@ -25,7 +25,7 @@ export async function generateMetadata({
   const messages = (await import(`@/messages/${locale}.json`)).default;
   const baseUrl = siteConfig.baseUrl;
 
-  const enUrl = `${baseUrl}/`;
+  const enUrl = `${baseUrl}/en`;
   const zhUrl = `${baseUrl}/zh`;
   const selfUrl = locale === 'en' ? enUrl : zhUrl;
 

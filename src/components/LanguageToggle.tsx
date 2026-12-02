@@ -29,26 +29,13 @@ export default function LanguageToggle() {
 
   function switchLocale(next: Locale) {
     setOpen(false);
-    
-    // 如果当前已经在目标语言，不执行任何操作
     if (next === locale) return;
 
     const segments = pathname.split('/').filter(Boolean);
-    
-    // Remove current locale prefix if present
     if (routing.locales.includes(segments[0] as Locale)) {
       segments.shift();
     }
-    
-    // Construct new path
-    const pathWithoutLocale = segments.length > 0 ? `/${segments.join('/')}` : '/';
-    
-    // Navigate
-    if (next === routing.defaultLocale) {
-      router.push(pathWithoutLocale);
-    } else {
-      router.push(`/${next}${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`);
-    }
+    router.push(`/${[next, ...segments].join('/')}`);
   }
 
   return (
@@ -60,7 +47,7 @@ export default function LanguageToggle() {
           background: 'var(--tag-bg)',
           color: 'var(--tag-text)',
         }}
-        aria-label="Switch language"
+        aria-label={locale === 'zh' ? '切换语言' : 'Switch language'}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="10"/>

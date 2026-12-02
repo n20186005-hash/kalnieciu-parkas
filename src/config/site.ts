@@ -1,6 +1,6 @@
 const siteConfig = {
   name: 'Kalniečių parkas',
-  baseUrl: 'https://kalnieciuparkas.com', // 请根据实际域名修改
+  baseUrl: 'https://www.kalnieciuparkas.com',
   locales: ['en', 'zh'] as const,
 };
 
