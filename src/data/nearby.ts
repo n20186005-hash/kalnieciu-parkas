@@ -20,7 +20,7 @@ export type Place = {
     caption: Record<Locale, string>;
     source: string;
     author: string;
-    license: '3.0' | '4.0';
+    license: '3.0' | '4.0' | 'CC0' | 'attribution';
     width: number;
     height: number;
   };
@@ -93,6 +93,7 @@ export const places: Place[] = [
     sources: [
       { label: 'Kaunas City Municipality', href: 'https://www.kaunas.lt/2019/08/20/kaune-duris-atvere-atsinaujines-draugystes-parkas/' },
       { label: 'Kaunas IN', href: 'https://kaunasin.lt/en/what-to-see/draugystes-park/' },
+      { label: 'Kaunas City Municipality', href: 'https://www.kaunas.lt/seniunijos/del-egluciu-surinkimo-isvezimo/' },
       { label: 'Kaunas IN', href: 'https://visit.kaunas.lt/assets/PdfPage/6516/zaliasmiestas-LT-.pdf#page=1' },
     ],
     guide: {
@@ -130,6 +131,14 @@ export const places: Place[] = [
   },
   {
     slug: 'oak-grove',
+    photo: {
+      caption: { en: 'The Lithuanian Business Alley monument in Ąžuolynas', zh: '考纳斯橡树林内的立陶宛商业大道纪念碑' },
+      source: 'https://commons.wikimedia.org/wiki/File:Lithuanian_Business_Alley_and_Business_Square_monument,_Kaunas,_2025.jpg',
+      author: 'Bdx',
+      license: 'CC0',
+      width: 960,
+      height: 720,
+    },
     localName: 'Ąžuolynas',
     area: 'Sporto g., Kaunas',
     sources: [
@@ -171,6 +180,14 @@ export const places: Place[] = [
   },
   {
     slug: 'santaka-park',
+    photo: {
+      caption: { en: 'Path toward the Neris riverbank in Santaka Park', zh: '两河交汇公园通往内里斯河岸的步道' },
+      source: 'https://commons.wikimedia.org/wiki/File:Kelias_link_Neries_deltos_Santakos_parke.jpg',
+      author: 'Stanislovas01',
+      license: '4.0',
+      width: 960,
+      height: 640,
+    },
     localName: 'Santakos parkas',
     area: 'Kauno pilis / Santaka, Kaunas',
     sources: [
@@ -206,6 +223,104 @@ export const places: Place[] = [
           ['这里是哪两条河交汇？', '尼穆纳斯河和内里斯河在公园尽头相汇。'],
           ['可以从考纳斯城堡走过去吗？', '可以。从城堡临公园的一侧沿公共步道向西走。'],
           ['公园要买票吗？', '公园是免费公共空间。若要参观城堡展览，按城堡自己的安排办理。'],
+        ],
+      },
+    },
+  },
+  {
+    slug: 'kleboniskis-park',
+    localName: 'Kleboniškio miško parkas',
+    area: 'Kleboniškio g., Kaunas',
+    photo: {
+      caption: { en: 'Woodland in Kleboniškis Park', zh: '克莱博尼什基斯森林公园的林地' },
+      source: 'https://commons.wikimedia.org/wiki/File:Kleboniskio_parkas.jpg',
+      author: 'Tomas Čekanavičius',
+      license: 'attribution',
+      width: 800,
+      height: 600,
+    },
+    sources: [
+      { label: 'Kaunas IN', href: 'https://kaunasin.lt/en/what-to-see/kleboniskis-park/' },
+      { label: 'Kaunas City Municipality', href: 'https://www.kaunas.lt/urbanistika/del-kauno-miesto-kleboniskio-ir-eiguliu-vandenvieciu-ir-valstybines-reiksmes-misku-sklypu-kaune-detaliojo-plano-rengimo/' },
+    ],
+    guide: {
+      en: {
+        name: 'Kleboniškis Forest Park',
+        summary: 'A woodland walk by the Neris, with a wilder feel than the paved neighbourhood parks to the south.',
+        management: 'The municipal planning process covers the Kleboniškis and Eiguliai water sources and state-significant forest parcels. Kaunas IN lists Kleboniškio Street as the park approach.',
+        highlights: 'The Neris curves around the west and north of this wooded area. The setting changes from the city approach to a forest-scale walk, where the route and turn-around point matter more than ticking off landmarks.',
+        access: 'Set the destination to Kleboniškio Street and use the forest park name to select the right pin. If coming by public transport, look up the stop for your chosen side before setting out.',
+        visit: 'For a first trip, allow about an hour and use an out-and-back route. Start early enough to return before dark and bring water for the woodland section.',
+        route: ['Find the public approach from Kleboniškio Street.', 'Stay on the main woodland route and turn back before the paths become difficult to follow.', 'Return to the same street so your onward trip starts at the planned pickup or stop.'],
+        photo: 'Photograph the entrance to a wooded path with trunks in the foreground. Keep to established paths when looking for a view toward the Neris.',
+        faq: [
+          ['Where is the easiest place to start?', 'Use the Kleboniškio Street side listed by Kaunas IN and plan to come out the same way.'],
+          ['How is this different from Kalniečių Park?', 'Expect a woodland outing here. Choose Kalniečių Park if you want a short paved route with playgrounds and seating nearby.'],
+          ['Is there a ticket?', 'The forest park is an outdoor public recreation destination. You do not need an admission ticket for the walk.'],
+        ],
+      },
+      zh: {
+        name: '克莱博尼什基斯森林公园',
+        summary: '在内里斯河附近走一段林间路，比南面的铺装社区公园更有野趣。',
+        management: '考纳斯市政府的规划包含克莱博尼什基斯和艾古利艾的水源地及具有国家意义的林地。市旅游机构将 Kleboniškio 街列为森林公园到达点。',
+        highlights: '内里斯河绕过林地西侧与北侧。从街道进入后，游览尺度也从市内绿地转向一段林间路。出发前先决定在哪里折返，会比赶着打卡更从容。',
+        access: '地图选择 Kleboniškio 街的森林公园专属定位。搭公交时，出门前按所选入口查对应的下车站。',
+        visit: '初次到访可留约一小时，采用原路往返。带上饮水，并留足日照时间走回街道。',
+        route: ['从 Kleboniškio 街一侧找到公共步道入口。', '沿林间主路走，在支路变得难于辨认之前折返。', '沿原路回到街边，从事先选好的车站或上车点继续行程。'],
+        photo: '在林间步道入口取景，用前景树干勾出路的纵深。朝内里斯河方向寻找视野时仍沿已有步道活动。',
+        faq: [
+          ['第一次来从哪里走比较容易？', '由市旅游指南列出的 Kleboniškio 街一侧进林，并计划从原路返回。'],
+          ['这里和卡尔涅丘公园有什么区别？', '这里适合安排林间散步。若想走短程铺装步道，或希望游乐设施和座椅就在近处，可选卡尔涅丘公园。'],
+          ['进森林公园要买门票吗？', '森林公园是户外公共休闲地点，步行游览免门票。'],
+        ],
+      },
+    },
+  },
+  {
+    slug: 'eiguliai-hillfort',
+    localName: 'Eigulių piliakalnis',
+    area: 'Kamajų g., Kaunas',
+    photo: {
+      caption: { en: 'Eiguliai Hillfort as seen in April 2018', zh: '2018 年 4 月的艾古利艾古堡丘' },
+      source: 'https://commons.wikimedia.org/wiki/File:Eiguli%C5%B3_piliakalnis.JPG',
+      author: 'Vilensija',
+      license: '3.0',
+      width: 960,
+      height: 720,
+    },
+    sources: [
+      { label: 'Kaunas IN', href: 'https://kaunasin.lt/ka-pamatyti/eiguliu-piliakalnis/' },
+      { label: 'Universal Lithuanian Encyclopedia', href: 'https://www.vle.lt/straipsnis/eiguliu-piliakalnis-kapinynas-ir-gyvenvietes/' },
+    ],
+    guide: {
+      en: {
+        name: 'Eiguliai Hillfort',
+        summary: 'An archaeological hill in a residential part of Kaunas. Look for the shape of the earthworks and slope rather than a standing castle.',
+        management: 'Kaunas IN publishes the access location on Kamajų Street. The Lithuanian encyclopedia records the archaeological hillfort alongside nearby burial and settlement sites.',
+        highlights: 'The site recalls medieval Eiguliai. Archaeologists found pottery and a crossbow bolt tip on the hillfort site, while the nearby cemetery and settlement areas preserve evidence from other periods.',
+        access: 'Set your map to the hillfort on Kamajų Street, in the wider area of Kaunas Clinics. Use the public street approach and respect any signs at adjoining properties.',
+        visit: 'Allow about half an hour for a look at the terrain. The outdoor site suits a short history stop and can be paired with the Seventh Fort museum using its own visitor schedule.',
+        route: ['Start from Kamajų Street and orient yourself using the hillfort pin.', 'Look across the slope and the profile of the raised ground from the public approach.', 'Return to the street and choose whether to continue to the Seventh Fort.'],
+        photo: 'Use a side-on angle from the public approach to show the slope against nearby trees. Low side-light makes small changes in the ground easier to read.',
+        faq: [
+          ['Is there a standing castle to go into?', 'The hillfort is an archaeological site. Its slope and earthworks are the main things to look at.'],
+          ['What did excavations find here?', 'Kaunas IN records pottery fragments and a crossbow bolt tip among the finds. See the linked source for the separate cemetery and settlement discoveries.'],
+          ['Can I pair it with the Seventh Fort?', 'Yes. The tourism office places the fort roughly a kilometre away. Check the museum’s access before setting out.'],
+        ],
+      },
+      zh: {
+        name: '艾古利艾古堡丘',
+        summary: '考纳斯住宅区里的考古山丘，能观察坡地和土垒形状，还可以接着到第七堡博物馆了解另一段历史。',
+        management: '考纳斯旅游机构将 Kamajų 街列为到达点。立陶宛百科全书分别登记了古堡丘与附近墓地和聚落遗址的考古资料。',
+        highlights: '这座山丘保留了中世纪艾古利艾的历史线索。考古发掘发现过陶片与弩箭箭头，邻近的墓地及聚落还留下了其他时代的遗存。',
+        access: '将地图定位到 Kamajų 街的古堡丘，地理位置在考纳斯诊所一带。从公共街道接近，经过相邻地块时留意出入口标识。',
+        visit: '留约半小时观察坡地和遗址轮廓。如果还想去第七堡博物馆，先按博物馆自己的开放安排规划行程。',
+        route: ['从 Kamajų 街出发，用古堡丘地图定位辨别方向。', '从公共到达路径看坡面和隆起地形的轮廓。', '回到街道，再决定是否继续前往第七堡。'],
+        photo: '从公共到达路径的侧面取景，把坡地线条和周围树木放进同一画面。侧光较低时，地表起伏比较容易看出来。',
+        faq: [
+          ['可以进入城堡建筑参观吗？', '古堡丘是考古遗址，现场主要观察坡地与土垒。'],
+          ['考古发掘找到过什么？', '考纳斯旅游机构列有陶片和弩箭箭头等发现。附近墓地和聚落出土物可另查该机构的介绍。'],
+          ['能顺路去第七堡吗？', '可以。旅游机构将第七堡列在约一公里外，出发前可以先查博物馆开放安排。'],
         ],
       },
     },

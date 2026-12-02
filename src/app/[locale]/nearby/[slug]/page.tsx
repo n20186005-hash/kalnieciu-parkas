@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import NearbyPlaces from '@/components/NearbyPlaces';
 import siteConfig from '@/config/site';
 import { places } from '@/data/nearby';
+import { visitDetails } from '@/data/visit-details';
 import type { Locale } from '@/i18n/routing';
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
@@ -51,6 +52,11 @@ export default async function NearbyDetail({ params }: Props) {
   const map = `https://www.google.com/maps/search/?api=1&query=${query}`;
   const heading = 'mb-3 font-display text-2xl font-semibold';
   const photo = place.photo;
+  const licenseUrl = photo?.license === 'CC0'
+    ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+    : `https://creativecommons.org/licenses/by-sa/${photo?.license}/`;
+  const details = visitDetails[slug]?.[locale];
+  if (!details) notFound();
 
   return (
     <>
@@ -64,27 +70,59 @@ export default async function NearbyDetail({ params }: Props) {
             </nav>
             <h1 className="mt-5 font-display text-4xl font-semibold sm:text-5xl">{guide.name}</h1>
             <p className="mt-4 text-xl" style={{ color: 'var(--text-secondary)' }}>{guide.summary}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={map} className="font-semibold underline">{en ? 'Google Maps ratings and reviews' : '查看 Google 地图评分与评价'}</a>
+              <span>{details.hoursLabel}</span>
+              <a href={map} className="font-semibold underline">{en ? 'Open location in Google Maps' : '在 Google 地图查看位置'}</a>
+            </div>
             <p className="mt-4">{place.area}</p>
-            <a href={map} className="mt-3 inline-block font-semibold underline">{en ? 'Open in Google Maps' : '在 Google 地图查看'}</a>
           </div>
         </section>
         <article className="section-padding">
           <div className="mx-auto max-w-4xl space-y-8 leading-relaxed">
             <section>
+              <h2 className={heading}>{en ? `Discover ${guide.name}` : `探索${guide.name}`}</h2>
+              <p>{details.introduction}</p>
+            </section>
+            <section>
+              <h2 className={heading}>{en ? 'Visit tips' : '游览建议'}</h2>
+              <p>{guide.visit}</p>
+            </section>
+            <section>
+              <h2 className={heading}>{en ? 'Highlights' : '景区特色'}</h2>
+              <ul className="list-disc space-y-2 pl-6">
+                {details.highlights.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+            <section>
               <h2 className={heading}>{en ? `About ${guide.name}` : `关于${guide.name}`}</h2>
               <p>{guide.management}</p>
             </section>
             <section>
-              <h2 className={heading}>{en ? 'Plan your visit' : '游览建议'}</h2>
-              <p>{guide.visit}</p>
-              <dl className="mt-4 grid gap-1 rounded-xl p-5 sm:grid-cols-[auto_1fr] sm:gap-x-8" style={{ background: 'var(--bg-tertiary)' }}>
-                <dt className="font-semibold">{en ? 'Local name' : '当地名称'}</dt><dd>{place.localName}</dd>
-                <dt className="font-semibold">{en ? 'Location' : '地点'}</dt><dd>{place.area}</dd>
-              </dl>
+              <h2 className={heading}>{en ? 'Basic information' : '基本资料'}</h2>
+              <table className="w-full text-left" style={{ background: 'var(--bg-tertiary)' }}>
+                <tbody>
+                  {[
+                    [en ? 'Local name' : '当地名称', place.localName],
+                    [en ? 'Attraction type' : '景点类型', details.kind],
+                    [en ? 'Location' : '地点', place.area],
+                    [en ? 'Suggested visit duration' : '建议停留', details.duration],
+                  ].map(([label, value]) => (
+                    <tr key={label} className="border-b" style={{ borderColor: 'var(--border-color)' }}>
+                      <th scope="row" className="p-3 align-top sm:w-1/3">{label}</th>
+                      <td className="p-3">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </section>
             <section>
-              <h2 className={heading}>{en ? 'What to look for' : '景点特色'}</h2>
-              <p>{guide.highlights}</p>
+              <h2 className={heading}>{en ? 'Opening hours and visiting times' : '开放时间与游览时段'}</h2>
+              <p>{details.hours}</p>
+            </section>
+            <section>
+              <h2 className={heading}>{en ? 'Admission and ticket prices' : '门票价格'}</h2>
+              <p>{details.admission}</p>
             </section>
             <section>
               <h2 className={heading}>{en ? 'Getting there' : '交通方式'}</h2>
@@ -92,10 +130,18 @@ export default async function NearbyDetail({ params }: Props) {
               <a className="mt-2 inline-block underline" href="https://www.stops.lt/kaunas/">{en ? 'Kaunas public transport timetables' : '考纳斯公共交通时刻表'}</a>
             </section>
             <section>
+              <h2 className={heading}>{en ? 'History and what to look for' : '发现魅力'}</h2>
+              <p>{guide.highlights}</p>
+            </section>
+            <section>
               <h2 className={heading}>{en ? 'Walk through the site' : '游览路线'}</h2>
               <ol className="list-decimal space-y-2 pl-6">
                 {guide.route.map((step) => <li key={step}>{step}</li>)}
               </ol>
+            </section>
+            <section>
+              <h2 className={heading}>{en ? 'Before you go' : '游览须知'}</h2>
+              <p>{details.care}</p>
             </section>
             <section>
               <h2 className={heading}>{en ? 'Photo stop' : '拍照机位'}</h2>
@@ -112,26 +158,41 @@ export default async function NearbyDetail({ params }: Props) {
                   />
                   <figcaption className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                     {photo.caption[locale]} · <a className="underline" href={photo.source}>{photo.author}</a>
-                    {' · '}
-                    <a className="underline" href={`https://creativecommons.org/licenses/by-sa/${photo.license}/`}>CC BY-SA {photo.license}</a>
+                    {photo.license !== 'attribution' && (
+                      <>
+                        {' · '}
+                        <a className="underline" href={licenseUrl}>
+                          {photo.license === 'CC0' ? 'CC0' : `CC BY-SA ${photo.license}`}
+                        </a>
+                      </>
+                    )}
                   </figcaption>
                 </figure>
               )}
             </section>
             <section>
+              <h2 className={heading}>{en ? 'Where to stay' : '住宿建议'}</h2>
+              <p>{details.stay}</p>
+            </section>
+            <section>
+              <h2 className={heading}>{en ? 'Visitor reviews' : '游客评价'}</h2>
+              <a href={map} className="underline">{en ? `Read reviews for ${guide.name} on Google Maps` : `在 Google 地图查看${guide.name}的游客评价`}</a>
+            </section>
+            <section>
+              <h2 className={heading}>{en ? 'Address and navigation' : '交通指南'}</h2>
+              <p>{place.localName} · {place.area}</p>
+              <a href={map} className="mt-2 inline-block underline">{en ? 'Directions in Google Maps' : '在 Google 地图规划路线'}</a>
+            </section>
+            <section>
               <h2 className={heading}>{en ? 'Frequently asked questions' : '常见问题'}</h2>
               <dl className="space-y-4">
-                {guide.faq.map(([question, answer]) => (
+                {[...guide.faq, ...details.faq].map(([question, answer]) => (
                   <div key={question}>
                     <dt className="font-semibold">{question}</dt>
                     <dd>{answer}</dd>
                   </div>
                 ))}
               </dl>
-            </section>
-            <section>
-              <h2 className={heading}>{en ? 'Visitor reviews and directions' : '游客评价与导航'}</h2>
-              <a href={map} className="underline">{en ? `${guide.name} on Google Maps` : `在 Google 地图查看${guide.name}`}</a>
             </section>
             <section>
               <h2 className={heading}>{en ? 'Sources' : '资料来源'}</h2>
