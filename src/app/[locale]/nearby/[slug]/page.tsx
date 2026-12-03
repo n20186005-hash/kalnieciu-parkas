@@ -18,6 +18,8 @@ const visitorLinkLabels: Record<string, string> = {
   "House of Perkūnas": "佩尔库纳斯之家",
   "Kaunas Cinema Centre Romuva": "考纳斯罗穆瓦电影中心",
   "Kaunas Buses": "考纳斯公交公司",
+  "Kaunas Sports Hall": "考纳斯体育馆",
+  "Sugihara House": "杉原千亩故居博物馆",
   "Kaunas City Museum": "考纳斯市博物馆",
   "Kaunas IN": "考纳斯旅游资讯",
   "Kaunas Like Bike": "考纳斯骑行指南",
