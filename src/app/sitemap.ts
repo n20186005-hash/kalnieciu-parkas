@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import siteConfig from '@/config/site';
-import { places } from '@/data/nearby';
+import { places } from '@/data/kaunas-places';
 import { routing } from '@/i18n/routing';
 
 export default function sitemap(): MetadataRoute.Sitemap {

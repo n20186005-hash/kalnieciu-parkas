@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Locale } from '@/i18n/routing';
-import { places } from '@/data/nearby';
+import { newPlaces, places } from '@/data/kaunas-places';
 
 export default function NearbyPlaces({
   locale,
@@ -14,6 +14,8 @@ export default function NearbyPlaces({
   const en = locale === 'en';
   const list = places.filter(({ slug }) => slug !== current);
 
+  const featured = current ? list.slice(0, 6) : [...list.slice(0, 6), ...newPlaces];
+
   return (
     <section className="section-padding" id="nearby">
       <div className="mx-auto max-w-4xl">
@@ -21,7 +23,7 @@ export default function NearbyPlaces({
           {en ? 'Explore nearby places' : '周边游览'}
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2">
-          {(full ? list : list.slice(0, 6)).map(({ slug, guide }) => (
+          {(full ? list : featured).map(({ slug, guide }) => (
             <li key={slug}>
               <Link
                 className="block h-full rounded-xl p-5 hover:underline"

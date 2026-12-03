@@ -6,8 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import NearbyPlaces from '@/components/NearbyPlaces';
 import siteConfig from '@/config/site';
-import { places } from '@/data/nearby';
-import { visitDetails } from '@/data/visit-details';
+import { newPlaces, places, visitDetails } from '@/data/kaunas-places';
 import type { Locale } from '@/i18n/routing';
 
 const visitorLinkLabels: Record<string, string> = {
@@ -18,6 +17,7 @@ const visitorLinkLabels: Record<string, string> = {
   "Historical Presidential Palace": "立陶宛历史总统府",
   "House of Perkūnas": "佩尔库纳斯之家",
   "Kaunas Cinema Centre Romuva": "考纳斯罗穆瓦电影中心",
+  "Kaunas Buses": "考纳斯公交公司",
   "Kaunas City Museum": "考纳斯市博物馆",
   "Kaunas IN": "考纳斯旅游资讯",
   "Kaunas Like Bike": "考纳斯骑行指南",
@@ -80,6 +80,8 @@ export default async function NearbyDetail({ params }: Props) {
   const en = locale === 'en';
   const query = encodeURIComponent(`${place.localName}, ${place.area}, Lithuania`);
   const map = `https://www.google.com/maps/search/?api=1&query=${query}`;
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
+  const isNew = newPlaces.some((item) => item.slug === slug);
   const heading = 'mb-3 font-display text-2xl font-semibold';
   const photo = place.photo;
   const licenseUrl = photo?.license === 'CC0'
@@ -110,6 +112,12 @@ export default async function NearbyDetail({ params }: Props) {
         </section>
         <article className="section-padding">
           <div className="mx-auto max-w-4xl space-y-8 leading-relaxed">
+            {isNew && (
+              <section className="rounded-xl p-5" style={{ background: 'var(--bg-tertiary)' }}>
+                <h2 className={heading}>{en ? `About ${guide.name}` : `关于${guide.name}`}</h2>
+                <p>{guide.management}</p>
+              </section>
+            )}
             <section>
               <h2 className={heading}>{en ? `Discover ${guide.name}` : `探索${guide.name}`}</h2>
               <p>{details.introduction}</p>
@@ -124,10 +132,12 @@ export default async function NearbyDetail({ params }: Props) {
                 {details.highlights.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </section>
-            <section>
-              <h2 className={heading}>{en ? `About ${guide.name}` : `关于${guide.name}`}</h2>
-              <p>{guide.management}</p>
-            </section>
+            {!isNew && (
+              <section>
+                <h2 className={heading}>{en ? `About ${guide.name}` : `关于${guide.name}`}</h2>
+                <p>{guide.management}</p>
+              </section>
+            )}
             <section>
               <h2 className={heading}>{en ? 'Basic information' : '基本资料'}</h2>
               <table className="w-full text-left" style={{ background: 'var(--bg-tertiary)' }}>
@@ -179,7 +189,7 @@ export default async function NearbyDetail({ params }: Props) {
               {photo && (
                 <figure className="mt-5">
                   <img
-                    src={`/nearby/${slug}.jpg`}
+                    src={`/nearby/${slug}.${photo.extension ?? 'jpg'}`}
                     alt={photo.caption[locale]}
                     width={photo.width}
                     height={photo.height}
@@ -211,7 +221,7 @@ export default async function NearbyDetail({ params }: Props) {
             <section>
               <h2 className={heading}>{en ? 'Address and navigation' : '交通指南'}</h2>
               <p>{place.localName} · {place.area}</p>
-              <a href={map} className="mt-2 inline-block underline">{en ? 'Directions in Google Maps' : '在 Google 地图规划路线'}</a>
+              <a href={directions} className="mt-2 inline-block underline">{en ? 'Directions in Google Maps' : '在 Google 地图规划路线'}</a>
             </section>
             <section>
               <h2 className={heading}>{en ? 'Frequently asked questions' : '常见问题'}</h2>
