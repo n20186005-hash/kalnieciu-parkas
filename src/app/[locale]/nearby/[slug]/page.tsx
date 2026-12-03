@@ -195,12 +195,12 @@ export default async function NearbyDetail({ params }: Props) {
               </dl>
             </section>
             <section>
-              <h2 className={heading}>{en ? 'Sources' : '资料来源'}</h2>
+              <h2 className={heading}>{en ? 'Visitor information links' : '景点网站与游览资讯'}</h2>
               <ul className="list-disc space-y-1 pl-6">
                 {place.sources.map(({ label, href }) => (
                   <li key={href}>
                     <a href={href} className="underline">
-                      {locale === 'zh' && label === 'Kaunas City Municipality' ? '考纳斯市政府' : label}
+                      {en ? label : `游览资讯 · ${label === 'Kaunas City Municipality' ? '考纳斯市政府' : label}`}
                     </a>
                   </li>
                 ))}
