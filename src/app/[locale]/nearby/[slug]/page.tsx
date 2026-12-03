@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import NearbyPlaces from '@/components/NearbyPlaces';
 import siteConfig from '@/config/site';
 import { newPlaces, places, visitDetails } from '@/data/kaunas-places';
+import { extraQuestions, postedVisitorInfo, visitPlans } from '@/data/nearby-planning';
 import type { Locale } from '@/i18n/routing';
 
 const visitorLinkLabels: Record<string, string> = {
@@ -91,6 +92,12 @@ export default async function NearbyDetail({ params }: Props) {
     : `https://creativecommons.org/licenses/by-sa/${photo?.license}/`;
   const details = visitDetails[slug]?.[locale];
   if (!details) notFound();
+  const posted = postedVisitorInfo[slug]?.[locale];
+  const hoursLabel = posted?.hoursLabel ?? details.hoursLabel;
+  const hours = posted?.hours ?? details.hours;
+  const admission = posted?.admission ?? details.admission;
+  const extraQuestion = extraQuestions[slug]?.[locale];
+  const questions = [...guide.faq, ...details.faq, ...(extraQuestion ? [extraQuestion] : [])];
 
   return (
     <>
@@ -106,7 +113,7 @@ export default async function NearbyDetail({ params }: Props) {
             <p className="mt-4 text-xl" style={{ color: 'var(--text-secondary)' }}>{guide.summary}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href={map} className="font-semibold underline">{en ? 'Google Maps ratings and reviews' : '查看 Google 地图评分与评价'}</a>
-              <span>{details.hoursLabel}</span>
+              <span>{hoursLabel}</span>
               <a href={map} className="font-semibold underline">{en ? 'Open location in Google Maps' : '在 Google 地图查看位置'}</a>
             </div>
             <p className="mt-4">{place.area}</p>
@@ -127,6 +134,7 @@ export default async function NearbyDetail({ params }: Props) {
             <section>
               <h2 className={heading}>{en ? 'Visit tips' : '游览建议'}</h2>
               <p>{guide.visit}</p>
+              {visitPlans[slug] && <p className="mt-3">{visitPlans[slug][locale]}</p>}
             </section>
             <section>
               <h2 className={heading}>{en ? 'Highlights' : '景区特色'}</h2>
@@ -147,7 +155,9 @@ export default async function NearbyDetail({ params }: Props) {
                   {[
                     [en ? 'Local name' : '当地名称', place.localName],
                     [en ? 'Attraction type' : '景点类型', details.kind],
-                    [en ? 'Location' : '地点', place.area],
+                    [en ? 'Address or approach' : '地址或入口', place.area],
+                    [en ? 'Opening or visiting window' : '开放或游览时段', hoursLabel],
+                    [en ? 'Admission' : '入场与门票', admission],
                     [en ? 'Suggested visit duration' : '建议停留', details.duration],
                   ].map(([label, value]) => (
                     <tr key={label} className="border-b" style={{ borderColor: 'var(--border-color)' }}>
@@ -160,15 +170,22 @@ export default async function NearbyDetail({ params }: Props) {
             </section>
             <section>
               <h2 className={heading}>{en ? 'Opening hours and visiting times' : '开放时间与游览时段'}</h2>
-              <p>{details.hours}</p>
+              <p>{hours}</p>
+              {posted && (
+                <a className="mt-2 inline-block underline" href="https://www.zoosodas.lt/en/contacts/">{en ? "Zoo opening times" : "园方开放时间"}</a>
+              )}
             </section>
             <section>
               <h2 className={heading}>{en ? 'Admission and ticket prices' : '门票价格'}</h2>
-              <p>{details.admission}</p>
+              <p>{admission}</p>
+              {posted && (
+                <a className="mt-2 inline-block underline" href="https://www.zoosodas.lt/kainos/">{en ? "Zoo ticket prices and discounts" : "园方票价与优惠"}</a>
+              )}
             </section>
             <section>
               <h2 className={heading}>{en ? 'Getting there' : '交通方式'}</h2>
               <p>{guide.access}</p>
+              <a className="mt-2 mr-4 inline-block underline" href={directions}>{en ? 'Route to this entrance' : '导航至该入口'}</a>
               <a className="mt-2 inline-block underline" href="https://www.stops.lt/kaunas/">{en ? 'Kaunas public transport timetables' : '考纳斯公共交通时刻表'}</a>
             </section>
             <section>
@@ -228,7 +245,7 @@ export default async function NearbyDetail({ params }: Props) {
             <section>
               <h2 className={heading}>{en ? 'Frequently asked questions' : '常见问题'}</h2>
               <dl className="space-y-4">
-                {[...guide.faq, ...details.faq].map(([question, answer]) => (
+                {questions.map(([question, answer]) => (
                   <div key={question}>
                     <dt className="font-semibold">{question}</dt>
                     <dd>{answer}</dd>
