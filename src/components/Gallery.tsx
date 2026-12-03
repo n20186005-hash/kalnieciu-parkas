@@ -1,29 +1,30 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState, useCallback } from 'react';
 
 const photos = [
-  { src: '/gallery/kalnieciu-parkas (1).jpg', alt: 'Kalniečių parkas entrance' },
-  { src: '/gallery/kalnieciu-parkas (2).jpg', alt: 'Park walking paths' },
-  { src: '/gallery/kalnieciu-parkas (3).jpg', alt: 'Green lawns and trees' },
-  { src: '/gallery/kalnieciu-parkas (4).jpg', alt: 'Park scenery' },
-  { src: '/gallery/kalnieciu-parkas (5).jpg', alt: 'Recreational area' },
-  { src: '/gallery/kalnieciu-parkas (6).jpg', alt: 'Nature views' },
-  { src: '/gallery/kalnieciu-parkas (7).jpg', alt: 'Park landscape' },
-  { src: '/gallery/kalnieciu-parkas (8).jpg', alt: 'Peaceful retreat' },
-  { src: '/gallery/kalnieciu-parkas (9).jpg', alt: 'Park amenities' },
-  { src: '/gallery/kalnieciu-parkas (10).jpg', alt: 'Outdoor activities' },
-  { src: '/gallery/kalnieciu-parkas (11).jpg', alt: 'Seasonal beauty' },
-  { src: '/gallery/kalnieciu-parkas (12).jpg', alt: 'Natural habitat' },
-  { src: '/gallery/kalnieciu-parkas (13).jpg', alt: 'Scenic views' },
-  { src: '/gallery/kalnieciu-parkas (14).jpg', alt: 'Park in autumn' },
+  { src: '/gallery/kalnieciu-parkas (1).jpg', alt: { en: 'Kalniečių parkas entrance', zh: '公园入口' } },
+  { src: '/gallery/kalnieciu-parkas (2).jpg', alt: { en: 'Park walking paths', zh: '公园步道' } },
+  { src: '/gallery/kalnieciu-parkas (3).jpg', alt: { en: 'Green lawns and trees', zh: '草坪和树木' } },
+  { src: '/gallery/kalnieciu-parkas (4).jpg', alt: { en: 'Park scenery', zh: '公园景色' } },
+  { src: '/gallery/kalnieciu-parkas (5).jpg', alt: { en: 'Recreational area', zh: '休闲活动区' } },
+  { src: '/gallery/kalnieciu-parkas (6).jpg', alt: { en: 'Nature views', zh: '自然景色' } },
+  { src: '/gallery/kalnieciu-parkas (7).jpg', alt: { en: 'Park landscape', zh: '公园景观' } },
+  { src: '/gallery/kalnieciu-parkas (8).jpg', alt: { en: 'Peaceful retreat', zh: '安静的绿地' } },
+  { src: '/gallery/kalnieciu-parkas (9).jpg', alt: { en: 'Park amenities', zh: '公园设施' } },
+  { src: '/gallery/kalnieciu-parkas (10).jpg', alt: { en: 'Outdoor activities', zh: '户外活动' } },
+  { src: '/gallery/kalnieciu-parkas (11).jpg', alt: { en: 'Seasonal beauty', zh: '季节景色' } },
+  { src: '/gallery/kalnieciu-parkas (12).jpg', alt: { en: 'Natural habitat', zh: '自然生境' } },
+  { src: '/gallery/kalnieciu-parkas (13).jpg', alt: { en: 'Scenic views', zh: '风景' } },
+  { src: '/gallery/kalnieciu-parkas (14).jpg', alt: { en: 'Park in autumn', zh: '秋天的公园' } },
 ];
 
 const INITIAL_DISPLAY_COUNT = photos.length;
 
 export default function Gallery() {
   const t = useTranslations('gallery');
+  const language = useLocale() === 'zh' ? 'zh' : 'en';
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [displayCount, setDisplayCount] = useState(INITIAL_DISPLAY_COUNT);
@@ -72,14 +73,14 @@ export default function Gallery() {
                 >
                   <img
                     src={photo.src}
-                    alt={photo.alt}
+                    alt={photo.alt[language]}
                     className="w-full h-full object-cover rounded-lg"
                     style={{ minHeight: i === 0 ? '400px' : '180px' }}
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors rounded-lg flex items-end">
                     <p className="text-white text-sm p-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                      {photo.alt}
+                      {photo.alt[language]}
                     </p>
                   </div>
                 </div>
@@ -101,7 +102,7 @@ export default function Gallery() {
             <button
               onClick={goToPrevious}
               className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-colors"
-              aria-label="Previous photo"
+              aria-label={language === 'zh' ? '上一张照片' : 'Previous photo'}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="15 18 9 12 15 6" />
@@ -110,7 +111,7 @@ export default function Gallery() {
             <button
               onClick={goToNext}
               className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/80 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-colors"
-              aria-label="Next photo"
+              aria-label={language === 'zh' ? '下一张照片' : 'Next photo'}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="9 18 15 12 9 6" />
@@ -140,7 +141,7 @@ export default function Gallery() {
           <button
             onClick={closeLightbox}
             className="absolute top-4 right-4 w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
-            aria-label="Close lightbox"
+            aria-label={language === 'zh' ? '关闭大图' : 'Close lightbox'}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
               <line x1="18" y1="6" x2="6" y2="18" />
@@ -151,7 +152,7 @@ export default function Gallery() {
           <button
             onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
             className="absolute left-4 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
-            aria-label="Previous photo"
+            aria-label={language === 'zh' ? '上一张照片' : 'Previous photo'}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
               <polyline points="15 18 9 12 15 6" />
@@ -160,7 +161,7 @@ export default function Gallery() {
 
           <img
             src={photos[currentIndex].src}
-            alt={photos[currentIndex].alt}
+            alt={photos[currentIndex].alt[language]}
             className="max-w-[90vw] max-h-[85vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
           />
@@ -168,7 +169,7 @@ export default function Gallery() {
           <button
             onClick={(e) => { e.stopPropagation(); goToNext(); }}
             className="absolute right-4 w-12 h-12 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-colors"
-            aria-label="Next photo"
+            aria-label={language === 'zh' ? '下一张照片' : 'Next photo'}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
               <polyline points="9 18 15 12 9 6" />

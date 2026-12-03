@@ -965,7 +965,7 @@ export const visitDetails: Record<string, Record<'en' | 'zh', VisitDetails>> = {
       "duration": "外观约 15 分钟，开馆后 45–75 分钟",
       "hoursLabel": "展览更新期间暂时闭馆",
       "hours": "馆方自 2026 年 12 月 1 日起暂停开放，室内参观请先看分馆的重新开放公告。",
-      "admission": "闭馆期间暂停入馆。票价表列常规票 €8、优惠票 €4。",
+      "admission": "闭馆期间暂停入馆。重新开放后的常规票为 €8，优惠票为 €4。",
       "care": "馆舍更新期间，请在人行道活动，避开现场标识的施工区域。",
       "stay": "住自由大道附近，步行可串联 Putvinskio 街的几座博物馆。",
       "faq": [
@@ -975,7 +975,7 @@ export const visitDetails: Record<string, Record<'en' | 'zh', VisitDetails>> = {
         ],
         [
           "普通票怎么收费？",
-          "闭馆期间暂停入馆。票价表列常规票 €8、优惠票 €4。"
+          "闭馆期间暂停入馆。重新开放后的常规票为 €8，优惠票为 €4。"
         ],
         [
           "怎样安排交通？",
@@ -1445,7 +1445,7 @@ export const visitDetails: Record<string, Record<'en' | 'zh', VisitDetails>> = {
       "duration": "60–90 分钟",
       "hoursLabel": "参观中心周四至周六开放",
       "hours": "周四至周五 10:00–17:00，16:30 停止入场；周六 10:00–15:30，15:00 停止入场。中心周日至周三关闭，周日教堂 10:00–14:00 开门，11:00 弥撒。",
-      "admission": "成人 €10，学生及长者 €5。周日进教堂免费，访客中心当天关闭。",
+      "admission": "成人 €10，中小学生、大学生及长者 €5。周日进教堂免费，访客中心当天关闭。",
       "care": "建筑群内有仍在使用的宗教空间，请沿参观动线活动，进教堂前看拍照提示。",
       "stay": "城市短住可选考纳斯市中心。想以水库为重点，可住 Petrašiūnai 一带，再另排老城行程。",
       "faq": [
@@ -1505,7 +1505,7 @@ export const visitDetails: Record<string, Record<'en' | 'zh', VisitDetails>> = {
       "duration": "15–45 分钟",
       "hoursLabel": "平日 10:00–16:30",
       "hours": "访客资讯列出平日 10:00–16:30。其余时段须预约，周末为 10 人以上团队或最低 €20。",
-      "admission": "访客资讯列出成人 €2、学生 €1，活动和团体票可另询场馆。",
+      "admission": "访客资讯列出成人 €2、中小学生及大学生 €1，活动和团体票可另询场馆。",
       "care": "Aleksoto 街较窄，停下来仰望或拍摄时请让开出入口与车行空间。",
       "stay": "住市政厅广场周边便于串联这座老屋、主教座堂和河岸。",
       "faq": [

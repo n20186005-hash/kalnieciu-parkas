@@ -10,6 +10,36 @@ import { places } from '@/data/nearby';
 import { visitDetails } from '@/data/visit-details';
 import type { Locale } from '@/i18n/routing';
 
+const visitorLinkLabels: Record<string, string> = {
+  "Basilica rooftop terrace": "圣殿屋顶露台",
+  "Cathedral parish": "主教座堂堂区",
+  "Church schedule": "教堂开放与礼拜时间",
+  "Church": "教堂网站",
+  "Historical Presidential Palace": "立陶宛历史总统府",
+  "House of Perkūnas": "佩尔库纳斯之家",
+  "Kaunas Cinema Centre Romuva": "考纳斯罗穆瓦电影中心",
+  "Kaunas City Museum": "考纳斯市博物馆",
+  "Kaunas IN": "考纳斯旅游资讯",
+  "Kaunas Like Bike": "考纳斯骑行指南",
+  "Kaunas Ninth Fort Museum": "考纳斯第九堡博物馆",
+  "Kaunas architecture guide": "考纳斯建筑指南",
+  "Kaunas architecture research": "考纳斯建筑研究",
+  "Kaunas modernist guide": "考纳斯现代主义建筑指南",
+  "Lithuania Travel": "立陶宛旅游资讯",
+  "Lithuanian Ministry of Culture": "立陶宛文化部",
+  "Lithuanian Zoological Garden": "立陶宛动物园",
+  "M. K. Čiurlionis National Museum of Art": "丘尔廖尼斯国家艺术博物馆",
+  "National Institute of Architecture": "国家建筑研究所",
+  "Pamatyk Lietuvoje": "探索立陶宛（Pamatyk Lietuvoje）",
+  "Pažaislis Culture and Tourism Centre": "帕扎伊斯利斯文化与旅游中心",
+  "Romuva tickets": "罗穆瓦电影院购票",
+  "Science Island": "科学岛探索馆",
+  "VMU Botanical Garden": "维陶塔斯大帝大学植物园",
+  "Vytautas the Great War Museum": "维陶塔斯大帝战争博物馆",
+  "Kaunas City Municipality": "考纳斯市政府",
+  "Universal Lithuanian Encyclopedia": "立陶宛百科全书"
+};
+
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
 export function generateStaticParams() {
@@ -200,7 +230,7 @@ export default async function NearbyDetail({ params }: Props) {
                 {place.sources.map(({ label, href }) => (
                   <li key={href}>
                     <a href={href} className="underline">
-                      {en ? label : `游览资讯 · ${label === 'Kaunas City Municipality' ? '考纳斯市政府' : label}`}
+                      {en ? label : (visitorLinkLabels[label] ?? label)}
                     </a>
                   </li>
                 ))}
